@@ -87,7 +87,7 @@ All ten screens are built, and the app really deletes what you select, always af
 | "Docker" | The build cache, images, stopped containers and volumes that nothing uses, removed by Docker itself | Built, removal not verified on a real Docker (see below) |
 | "Mapa do disco" (disk map) | Treemap of the home folder or the whole disk, colored by type or by iCloud state | Built |
 | "Monitor" | Processor, memory, swap, disk, temperatures and the busiest programs, live | Built |
-| "Rede" (network) | Which programs are using the network and how fast, an analysis of the connection with an optional speed test, and three settings that can make it faster | Built, changing a setting not verified on the real thing (see below) |
+| "Rede" (network) | Which programs are using the network and how fast, an analysis of the connection with an optional speed test, and three settings that can make it faster | Built; setting the name servers and undoing a change not verified on the real thing (see below) |
 | `diskmarshal-cli scan` | Measures a folder from the terminal; read-only | Built |
 | `diskmarshal-cli apps`, `diskmarshal-cli docker` | Show what those two screens would find; read-only | Built |
 | `diskmarshal-cli network` | Shows which programs are using the network and how fast; read-only | Built |
@@ -99,6 +99,8 @@ The automated tests cannot type a password or put a finger on the sensor, so the
 
 - **System cleanup with the fingerprint.** With Touch ID turned on for `sudo`, cleaning `/Library/Logs` asked for the fingerprint in the macOS dialog, removed the items and recorded them in the history.
 - **Uninstalling real apps.** Two apps in `/Applications` were uninstalled: each app was removed after the macOS password dialog, and what it had left in the user's Library went to the Trash.
+- **Network changes with the fingerprint.** With Touch ID turned on for `sudo`, turning off the search for a proxy and flushing the DNS cache, asked from the network screen, brought up the fingerprint in the macOS dialog and were applied: the Wi-Fi service read the proxy search as off afterwards.
+- **The speed test button.** "Medir velocidade" (measure speed) ran the test that ships with macOS and filled in its four figures.
 
 One Mac is one Mac: the next section says what this does not cover.
 
@@ -112,7 +114,7 @@ These parts are written and covered by automated tests on temporary folders, but
 - **Deleting real personal data from the interface.** Removal was exercised on test folders only.
 - **Other macOS versions and Intel Macs.**
 - **The rest of the uninstaller.** Uninstalling with the fingerprint, and removing what an app left in `/Library`, were not exercised on the real thing: nothing of the two apps above was removed from there. That part ran on test folders and in the helper's simulation mode.
-- **Changing a network setting.** Turning off the proxy search, flushing the DNS cache and setting the name servers go through the helper, which was exercised in its simulation mode only: it checks the request against the Mac and changes nothing. Reading the traffic and analyzing the connection were checked against the real network of the development machine. The speed test was checked by running the macOS tool by hand and reading its answer, not by pressing the button.
+- **The rest of the network changes.** Setting the name servers, taking a change back with "Desfazer alterações" (undo changes), and the password dialog in place of the fingerprint were not exercised on the real thing. The helper was run for all three changes in its simulation mode, which checks the request against the Mac and changes nothing.
 - **Removing from a real Docker.** Reading what Docker holds was checked against a real Docker 24. The removal ran against a stand-in program that answers like Docker. Whether Docker Desktop gives the freed space back to macOS was not checked.
 
 ### Known limits

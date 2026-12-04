@@ -1,7 +1,8 @@
 # 0004 — Network changes through the privileged helper, as fixed forms
 
-Status: accepted (2026-11-18) and implemented. Not confirmed on the real
-thing: see [security.md](../security.md#changing-network-settings).
+Status: accepted (2026-11-18) and implemented. Confirmed by hand on one Mac
+(2026-11-18) for two of the three changes, with the fingerprint; for what
+was not, see [security.md](../security.md#changing-network-settings).
 
 ## Context
 

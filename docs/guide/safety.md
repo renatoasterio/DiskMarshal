@@ -109,7 +109,7 @@ Neither one carries anything about you or your files.
 
 The network screen can change three settings of macOS, only after you confirm and after macOS authenticates you: turn off the automatic search for a proxy, flush the DNS cache, and set the name servers of your network service. Each is an ordinary setting you can see in System Settings › Network. "Desfazer alterações" (undo changes) puts it back while the app is open. No file is deleted.
 
-Not tested yet: a real change made from the app. The helper that makes the changes was exercised only in its simulation mode, which checks the request against the Mac and changes nothing.
+Confirmed by hand on one Mac: turning off the search for a proxy and flushing the DNS cache, asked from the app, were applied after macOS took the fingerprint. Not tested yet: setting the name servers, "Desfazer alterações", and the password dialog in place of the fingerprint. For those, the helper that makes the changes was exercised only in its simulation mode, which checks the request against the Mac and changes nothing.
 
 ## Administrator areas
 
