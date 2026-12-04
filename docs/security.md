@@ -124,11 +124,11 @@ Verified by hand, on one Mac (macOS 27.2 on Apple Silicon): the traffic of
 that Mac was listed as an ordinary user, in the app and in
 `diskmarshal-cli network`; the analysis read the settings, the wireless link
 and the answer times of that network; `networkQuality` ran with a cleared
-environment and its answer was read. Not verified: the speed test button
-itself; other macOS versions, where these programs may print in another
-form (a report that cannot be read is refused or left empty, never guessed
-at); a Mac with no way out to a network, a connected VPN, and a network that
-answers the search for a proxy.
+environment and its answer was read; and the speed test button ran it from
+the app and showed its figures. Not verified: other macOS versions, where
+these programs may print in another form (a report that cannot be read is
+refused or left empty, never guessed at); a Mac with no way out to a
+network, a connected VPN, and a network that answers the search for a proxy.
 
 ## iCloud
 
@@ -331,9 +331,13 @@ when the network was seen not to answer it. Changing the name servers is
 never selected by default: the server in use may filter content or know
 names that exist only inside the network.
 
-Not verified: a real change, by the password or by the fingerprint. The
-tests exercise the parsing, the checks and the order of the changes with
-stand-ins (`privilege/network_request.rs`,
+Verified by hand, on one Mac (macOS 27.2 on Apple Silicon): with Touch ID
+turned on for `sudo`, turning the proxy search off and flushing the name
+cache were asked from the signed app, macOS took the fingerprint, and
+`networksetup` reported the proxy search of the service as off afterwards.
+Not verified: setting the name servers, taking a change back, and the same
+behind the password dialog. The tests exercise the parsing, the checks and
+the order of the changes with stand-ins (`privilege/network_request.rs`,
 `use_cases/change_network_settings.rs`), and `--dry-run` was run against
 this Mac as an ordinary user: it accepted a request for the three changes on
 a real service and refused an unknown service, a server that is not an

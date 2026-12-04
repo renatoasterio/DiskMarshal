@@ -87,7 +87,7 @@ As dez telas estão prontas, e o app apaga de verdade o que você seleciona, sem
 | "Docker" | O cache de build, as imagens, os containers parados e os volumes que nada usa, removidos pelo próprio Docker | Pronto, remoção não verificada em um Docker de verdade (veja abaixo) |
 | "Mapa do disco" | Mapa em blocos da pasta pessoal ou do disco inteiro, colorido por tipo ou por estado no iCloud | Pronto |
 | "Monitor" | Processador, memória, swap, disco, temperaturas e os programas mais ativos, ao vivo | Pronto |
-| "Rede" | Quais programas estão usando a rede e a que velocidade, uma análise da conexão com teste de velocidade opcional e três ajustes que podem deixá-la mais rápida | Pronto, mudança de ajuste não verificada na situação real (veja abaixo) |
+| "Rede" | Quais programas estão usando a rede e a que velocidade, uma análise da conexão com teste de velocidade opcional e três ajustes que podem deixá-la mais rápida | Pronto; a troca dos servidores de nomes e o desfazer não foram verificados na situação real (veja abaixo) |
 | `diskmarshal-cli scan` | Mede uma pasta pelo terminal; somente leitura | Pronto |
 | `diskmarshal-cli apps`, `diskmarshal-cli docker` | Mostram o que essas duas telas encontrariam; somente leitura | Pronto |
 | `diskmarshal-cli network` | Mostra quais programas estão usando a rede e a que velocidade; somente leitura | Pronto |
@@ -99,6 +99,8 @@ Os testes automáticos não digitam senha nem colocam o dedo no sensor, então e
 
 - **Limpeza de sistema com a digital.** Com o Touch ID ativado para o `sudo`, a limpeza de `/Library/Logs` pediu a digital no diálogo do macOS, removeu os itens e os registrou no histórico.
 - **Desinstalar apps de verdade.** Dois apps de `/Applications` foram desinstalados: cada app foi removido depois do diálogo de senha do macOS, e o que ele tinha deixado na Biblioteca do usuário foi para a Lixeira.
+- **Mudanças de rede com a digital.** Com o Touch ID ativado para o `sudo`, desligar a procura por proxy e limpar o cache de DNS, pedidos pela tela de rede, fizeram o diálogo do macOS pedir a digital e foram aplicados: depois disso, o serviço Wi-Fi mostrava a procura por proxy desligada.
+- **O botão do teste de velocidade.** "Medir velocidade" rodou o teste que vem com o macOS e preencheu os quatro números.
 
 Um Mac é um Mac só: a próxima seção diz o que isso não cobre.
 
@@ -112,7 +114,7 @@ Estas partes estão escritas e cobertas por testes automáticos em pastas tempor
 - **Apagar dados pessoais reais pela interface.** A remoção foi exercitada apenas em pastas de teste.
 - **Outras versões do macOS e Macs com Intel.**
 - **O restante do desinstalador.** Desinstalar com a digital e remover o que um app deixou em `/Library` não foram exercitados na situação real: dos dois apps acima, nada foi removido de lá. Essa parte rodou em pastas de teste e no modo de simulação do auxiliar.
-- **Mudar um ajuste de rede.** Desligar a procura por proxy, limpar o cache de DNS e definir os servidores de nomes passam pelo auxiliar, que foi exercitado só no modo de simulação: ele confere o pedido contra o Mac e não altera nada. A leitura do tráfego e a análise da conexão foram conferidas na rede real da máquina de desenvolvimento. O teste de velocidade foi conferido rodando a ferramenta do macOS à mão e lendo a resposta dela, não apertando o botão.
+- **O restante das mudanças de rede.** Definir os servidores de nomes, desfazer uma mudança com "Desfazer alterações" e o diálogo de senha no lugar da digital não foram exercitados na situação real. O auxiliar rodou para as três mudanças no modo de simulação, que confere o pedido contra o Mac e não altera nada.
 - **Remover de um Docker de verdade.** A leitura do que o Docker guarda foi conferida em um Docker 24 real. A remoção rodou contra um programa substituto, que responde como o Docker. Não foi conferido se o Docker Desktop devolve ao macOS o espaço liberado.
 
 ### Limites conhecidos

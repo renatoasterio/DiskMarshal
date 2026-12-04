@@ -109,7 +109,7 @@ Nenhum dos dois leva nada sobre você ou sobre os seus arquivos.
 
 A tela de rede pode mudar três ajustes do macOS, só depois da sua confirmação e de o macOS autenticar você: desligar a procura automática por proxy, limpar o cache de DNS e definir os servidores de nomes do seu serviço de rede. Cada um é um ajuste comum, que você vê em Ajustes do Sistema › Rede. "Desfazer alterações" devolve o ajuste ao que era enquanto o app está aberto. Nenhum arquivo é apagado.
 
-Ainda não testado: uma mudança real feita pelo app. O auxiliar que faz as mudanças foi exercitado só no modo de simulação, que confere o pedido contra o Mac e não altera nada.
+Confirmado à mão em um Mac: desligar a procura por proxy e limpar o cache de DNS, pedidos pelo app, foram aplicados depois de o macOS aceitar a digital. Ainda não testado: definir os servidores de nomes, "Desfazer alterações" e o diálogo de senha no lugar da digital. Para esses, o auxiliar que faz as mudanças foi exercitado só no modo de simulação, que confere o pedido contra o Mac e não altera nada.
 
 ## Áreas de administrador
 
